@@ -134,6 +134,44 @@ Verás en la terminal:
 ✓ Todas las páginas conectadas deberían recargarse ahora
 ```
 
+### 2.1. Método Alternativo: Desde el Dashboard de Pusher
+
+Si no tienes Node.js instalado o quieres probar rápidamente, puedes disparar la recarga directamente desde el dashboard de Pusher:
+
+1. **Accede al dashboard de Pusher:**
+   - Ve a [dashboard.pusher.com](https://dashboard.pusher.com)
+   - Selecciona tu aplicación
+
+2. **Abre el Event Creator:**
+   - En el menú lateral, busca la sección "Debug Console" o "Event Creator"
+   - También puedes encontrarlo en la pestaña "Try it out"
+
+3. **Configura el evento:**
+   - **Channel name:** `cache-channel`
+   - **Event name:** `trigger-reload`
+   - **Event data (JSON):**
+   ```json
+   {
+     "message": "Recarga iniciada desde dashboard",
+     "timestamp": "2025-12-17T10:30:00Z"
+   }
+   ```
+
+4. **Envía el evento:**
+   - Haz clic en "Send event" o "Trigger event"
+   - Las páginas conectadas se recargarán instantáneamente
+
+**Ventajas de este método:**
+- No requiere instalación de Node.js
+- Útil para pruebas rápidas
+- Perfecto para demostraciones
+- Permite verificar que la configuración es correcta
+
+**Desventajas:**
+- Requiere abrir el navegador y navegar al dashboard
+- Más lento que ejecutar `node trigger.js`
+- No automatizable en scripts o CI/CD
+
 ### 3. Resultado
 
 Todas las páginas web abiertas:
@@ -189,6 +227,14 @@ node trigger.js
 node trigger.js
 # Los usuarios conectados ven los cambios inmediatamente
 ```
+
+### Pruebas y Demostraciones
+
+Si no tienes acceso a la terminal o quieres hacer una demostración rápida:
+1. Abre el dashboard de Pusher en tu navegador
+2. Ve a "Event Creator" o "Debug Console"
+3. Envía el evento `trigger-reload` en el canal `cache-channel`
+4. Las páginas se recargan instantáneamente
 
 ## Limitaciones del Plan Gratuito de Pusher
 
