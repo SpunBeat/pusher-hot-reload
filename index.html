@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pusher Hot Reload - Cache Busting</title>
+
+    <!-- Archivos externos con versionado para evitar caché -->
+    <link rel="stylesheet" href="style.css?v=1.0">
+
+    <!-- Pusher JS Client Library -->
+    <script src="https://js.pusher.com/8.2.0/pusher.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Sistema de Recarga Remota con Pusher</h1>
+        <p>Esta página se recargará automáticamente cuando ejecutes <code>node trigger.js</code></p>
+        <div class="status">
+            <span id="connection-status">Conectando a Pusher...</span>
+        </div>
+        <div class="info">
+            <h3>Información:</h3>
+            <p><strong>Última carga:</strong> <span id="load-time"></span></p>
+            <p><strong>Estado:</strong> Esperando señal de recarga...</p>
+        </div>
+    </div>
+
+    <script>
+        // ========================================
+        // CONFIGURACIÓN DE PUSHER
+        // ========================================
+        // REEMPLAZA ESTOS VALORES CON TUS CREDENCIALES DE PUSHER.COM
+        const PUSHER_KEY = 'TU_PUSHER_KEY_AQUI';
+        const PUSHER_CLUSTER = 'TU_CLUSTER_AQUI'; // Ejemplo: 'us2', 'eu', 'ap1', etc.
+
+        // Mostrar hora de carga
+        document.getElementById('load-time').textContent = new Date().toLocaleTimeString();
+
+        // ========================================
+        // INICIALIZAR PUSHER
+        // ========================================
+        const pusher = new Pusher(PUSHER_KEY, {
+            cluster: PUSHER_CLUSTER,
+            encrypted: true
+        });
+
+        // Eventos de conexión
+        pusher.connection.bind('connected', function() {
+            document.getElementById('connection-status').textContent = '✓ Conectado a Pusher';
+            document.getElementById('connection-status').style.color = '#2ecc71';
+            console.log('✓ Conectado exitosamente a Pusher');
+        });
+
+        pusher.connection.bind('error', function(error) {
+            document.getElementById('connection-status').textContent = '✗ Error de conexión';
+            document.getElementById('connection-status').style.color = '#e74c3c';
+            console.error('Error de conexión a Pusher:', error);
+        });
+
+        // ========================================
+        // SUSCRIBIRSE AL CANAL DE RECARGA
+        // ========================================
+        const channel = pusher.subscribe('cache-channel');
+
+        // Escuchar evento de recarga
+        channel.bind('trigger-reload', function(data) {
+            console.log('📡 Señal de recarga recibida:', data);
+
+            // Mostrar notificación antes de recargar
+            alert('¡Recarga remota activada! La página se actualizará ahora.');
+
+            // ========================================
+            // CACHE BUSTING: Recargar con timestamp
+            // ========================================
+            // Agregar parámetro de tiempo a la URL para forzar recarga
+            const currentUrl = window.location.href.split('?')[0];
+            const timestamp = new Date().getTime();
+            const newUrl = `${currentUrl}?t=${timestamp}`;
+
+            // Recargar página con nueva URL
+            window.location.href = newUrl;
+        });
+
+        channel.bind('pusher:subscription_succeeded', function() {
+            console.log('✓ Suscrito al canal: cache-channel');
+        });
+
+        channel.bind('pusher:subscription_error', function(error) {
+            console.error('✗ Error al suscribirse al canal:', error);
+        });
+    </script>
+
+    <!-- Script externo con versionado -->
+    <script src="script.js?v=1.0"></script>
+</body>
+</html>

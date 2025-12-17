@@ -1,0 +1,20 @@
+{
+  "name": "pusher-hot-reload",
+  "version": "1.0.0",
+  "description": "Sistema de recarga remota con Pusher para resolver problemas de caché agresivo",
+  "main": "trigger.js",
+  "scripts": {
+    "reload": "node trigger.js"
+  },
+  "keywords": [
+    "pusher",
+    "hot-reload",
+    "cache-busting",
+    "remote-reload"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "pusher": "^5.2.0"
+  }
+}
